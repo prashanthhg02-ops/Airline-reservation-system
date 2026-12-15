@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skylane | Find your next flight</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Skylane home"><span class="brand-mark">S</span> skylane</a>
+    <span class="topbar-note">Your journey, made simple</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">GO FURTHER, FEEL CLOSER</p>
+        <h1>Somewhere<br><span>great is waiting.</span></h1>
+        <p class="hero-subtitle">Find a flight that fits your plans. Your next story starts here.</p>
+      </div>
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
+      <div class="hero-plane" aria-hidden="true">✈</div>
+      <span class="hero-cloud cloud-one" aria-hidden="true"></span>
+      <span class="hero-cloud cloud-two" aria-hidden="true"></span>
+    </section>
+
+    <section class="search-panel" aria-labelledby="search-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">PLAN YOUR TRIP</p><h2 id="search-title">Where to next?</h2></div>
+        <span class="trip-type">✈ &nbsp;One way</span>
+      </div>
+      <form id="search-form" class="search-form">
+        <label class="field">
+          <span>FROM</span>
+          <select id="origin" required aria-label="Origin airport"></select>
+        </label>
+        <span class="route-arrow" aria-hidden="true">→</span>
+        <label class="field">
+          <span>TO</span>
+          <select id="destination" required aria-label="Destination airport"></select>
+        </label>
+        <label class="field date-field">
+          <span>DEPARTURE</span>
+          <input id="travel-date" type="date" required>
+        </label>
+        <button class="primary-button search-button" type="submit">Search flights <span>→</span></button>
+      </form>
+      <p class="form-error" id="search-error" role="alert"></p>
+    </section>
+
+    <section id="results-section" class="results-section hidden" aria-live="polite">
+      <div class="results-heading">
+        <div><p class="eyebrow">AVAILABLE FLIGHTS</p><h2 id="results-title">Choose your flight</h2></div>
+        <span id="results-count" class="results-count"></span>
+      </div>
+      <div id="flight-list" class="flight-list"></div>
+    </section>
+
+    <section class="manage-section">
+      <div class="manage-copy">
+        <p class="eyebrow">ALREADY BOOKED?</p>
+        <h2>Your plans, in one place.</h2>
+        <p>Look up a reservation or cancel a booking using your confirmation code.</p>
+      </div>
+      <form id="lookup-form" class="lookup-form">
+        <label class="field lookup-field"><span>BOOKING REFERENCE</span>
+          <input id="booking-reference" type="text" placeholder="e.g. AB12CD34" required>
+        </label>
+        <button class="secondary-button" type="submit">Find booking</button>
+      </form>
+      <p class="form-error" id="lookup-error" role="alert"></p>
+      <div id="booking-details" class="booking-details hidden" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog id="booking-dialog" class="booking-dialog">
+    <form id="booking-form" method="dialog">
+      <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+      <p class="eyebrow">ONE LAST THING</p>
+      <h2>Make it official.</h2>
+      <p id="selected-flight-summary" class="dialog-summary"></p>
+      <label class="field"><span>YOUR NAME</span><input id="passenger-name" name="name" autocomplete="name" maxlength="100" required></label>
+      <label class="field"><span>EMAIL ADDRESS</span><input id="passenger-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label class="field"><span>CHOOSE A SEAT</span><select id="seat-choice" required></select></label>
+      <p id="booking-error" class="form-error" role="alert"></p>
+      <button class="primary-button confirm-button" type="submit">Confirm reservation <span>→</span></button>
+    </form>
+  </dialog>
+
+  <footer><span class="brand"><span class="brand-mark">S</span> skylane</span><span>Made for wherever life takes you.</span></footer>
+</body>
+</html>
